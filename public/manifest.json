@@ -3,11 +3,18 @@
     "name": "Tab Saver",
     "version": "0.1.0",
     "description": "Suspend selected tabs to free memory.",
+    "icons": {
+        "16": "icons/tab-saver.png",
+        "32": "icons/tab-saver.png",
+        "48": "icons/tab-saver.png",
+        "128": "icons/tab-saver.png"
+    },
     "permissions": [
         "tabs"
     ],
     "action": {
         "default_title": "Tab Saver",
-        "default_popup": "src/popup/index.html"
+        "default_popup": "src/popup/index.html",
+        "default_icon": "icons/tab-saver.png"
     }
 }

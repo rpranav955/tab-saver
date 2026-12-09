@@ -12,6 +12,7 @@
     <main>
         <h1>Tab Saver</h1>
         <p id="tab-count">Loading tabs...</p>
+        <p id="status" role="status" aria-live="polite"></p>
 
         <div class="controls">
             <label>
@@ -23,6 +24,8 @@
                 Suspend selected
             </button>
         </div>
+
+        <input id="tab-search" type="search" placeholder="Search tabs..." aria-label="Search tabs" />
 
         <ul id="tab-list"></ul>
         <script type="module" src="./popup.ts"></script>

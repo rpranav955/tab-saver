@@ -5,6 +5,8 @@ const suspendButton =
     document.querySelector<HTMLButtonElement>("#suspend-button");
 
 const selectedTabIds = new Set<number>();
+const statusMessage = document.querySelector<HTMLParagraphElement>("#status");
+const searchInput = document.querySelector<HTMLInputElement>("#tab-search");
 
 async function showTabs() {
     if (!tabList || !tabCount || !selectAll || !suspendButton) {
@@ -13,13 +15,22 @@ async function showTabs() {
 
     const tabs = await chrome.tabs.query({ currentWindow: true });
     const suspendableTabs = tabs.filter(
-        (tab) => tab.id !== undefined && !tab.active && !tab.discarded
+        (tab) => tab.id !== undefined && !tab.active && !tab.discarded && !tab.pinned
     );
+
+    const searchText = searchInput?.value.trim().toLowerCase() ?? "";
+
+    const visibleTabs = tabs.filter((tab) => {
+        const title = tab.title?.toLowerCase() ?? "";
+        const url = tab.url?.toLowerCase() ?? "";
+
+        return title.includes(searchText) || url.includes(searchText);
+    });
 
     tabCount.textContent = `${tabs.length} tabs in this window`;
     tabList.replaceChildren();
 
-    for (const tab of tabs) {
+    for (const tab of visibleTabs) {
         if (tab.id === undefined) {
             continue;
         }
@@ -32,7 +43,7 @@ async function showTabs() {
 
         checkbox.type = "checkbox";
         checkbox.checked = selectedTabIds.has(tab.id);
-        checkbox.disabled = Boolean(tab.active || tab.discarded);
+        checkbox.disabled = Boolean(tab.active || tab.discarded || tab.pinned);
         checkbox.setAttribute("aria-label", `Select ${tab.title || "untitled tab"}`);
 
         checkbox.addEventListener("change", () => {
@@ -102,7 +113,7 @@ selectAll?.addEventListener("change", () => {
 
     void chrome.tabs.query({ currentWindow: true }).then((tabs) => {
         for (const tab of tabs) {
-            if (tab.id === undefined || tab.active || tab.discarded) {
+            if (tab.id === undefined || tab.active || tab.discarded || tab.pinned) {
                 continue;
             }
 
@@ -115,6 +126,10 @@ selectAll?.addEventListener("change", () => {
 
         void showTabs();
     });
+});
+
+searchInput?.addEventListener("input", () => {
+    void showTabs();
 });
 
 suspendButton?.addEventListener("click", async () => {
@@ -139,11 +154,24 @@ suspendButton?.addEventListener("click", async () => {
 
     selectedTabIds.clear();
 
-    if (tabCount) {
-        tabCount.textContent = `${suspendedCount} tabs suspended`;
+    if (statusMessage) {
+        statusMessage.textContent =
+            `${suspendedCount} tab${suspendedCount === 1 ? "" : "s"} suspended.`;
     }
 
     await showTabs();
 });
 
 void showTabs();
+
+chrome.tabs.onCreated.addListener(() => {
+    void showTabs();
+});
+
+chrome.tabs.onRemoved.addListener(() => {
+    void showTabs();
+});
+
+chrome.tabs.onUpdated.addListener(() => {
+    void showTabs();
+});

@@ -1,36 +1,124 @@
+:root {
+    color-scheme: light dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: #1d1d1f;
+    background: #f5f5f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 360px;
+    min-height: 300px;
+    margin: 0;
+    background: #f5f5f7;
+}
+
+main {
+    padding: 18px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+}
+
+#tab-count {
+    margin: 5px 0 14px;
+    color: #77777c;
+    font-size: 12px;
+}
+
 .controls {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin: 16px 0;
+    margin: 14px 0;
 }
 
 .controls label {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    color: #424245;
     font-size: 12px;
 }
 
+input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #007aff;
+}
+
 .controls button {
-    padding: 8px 10px;
     border: 0;
-    border-radius: 6px;
-    background: #6750d8;
+    border-radius: 7px;
+    background: #007aff;
     color: white;
     font: inherit;
+    font-weight: 550;
     cursor: pointer;
+    transition: background 120ms ease, opacity 120ms ease;
+}
+
+.controls button {
+    padding: 7px 11px;
+}
+
+.controls button:hover {
+    background: #0066d6;
 }
 
 .controls button:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     cursor: default;
 }
 
+#tab-search {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 9px 11px;
+    border: 1px solid #d2d2d7;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+#tab-search:focus {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgb(0 122 255 / 18%);
+}
+
+ul {
+    max-height: 400px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 82%);
+}
+
 li {
-    flex-direction: row;
+    display: flex;
+    min-height: 54px;
     align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-bottom: 1px solid #e8e8ed;
+}
+
+li:last-child {
+    border-bottom: 0;
 }
 
 li div {
@@ -41,6 +129,63 @@ li div {
     gap: 3px;
 }
 
+li strong {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 550;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+li span,
+li em {
+    overflow: hidden;
+    color: #77777c;
+    font-size: 11px;
+    font-style: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 li input[type="checkbox"] {
     flex: none;
+}
+
+#status {
+    min-height: 18px;
+    margin: 8px 0;
+    color: #248a3d;
+    font-size: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root,
+    body {
+        color: #f5f5f7;
+        background: #1c1c1e;
+    }
+
+    #tab-count,
+    .controls label {
+        color: #a1a1a6;
+    }
+
+    #tab-search {
+        border-color: #48484a;
+        background: #2c2c2e;
+    }
+
+    ul {
+        background: #2c2c2e;
+    }
+
+    li {
+        border-color: #3a3a3c;
+    }
+
+    li span,
+    li em {
+        color: #a1a1a6;
+    }
 }
