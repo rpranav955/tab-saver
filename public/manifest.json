@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Tab Saver",
+    "version": "0.1.0",
+    "description": "Suspend selected tabs to free memory.",
+    "permissions": [
+        "tabs"
+    ],
+    "action": {
+        "default_title": "Tab Saver",
+        "default_popup": "src/popup/index.html"
+    }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Saver</title>
+    <link rel="stylesheet" href="./popup.css" />
+</head>
+
+<body>
+    <main>
+        <h1>Tab Saver</h1>
+        <p id="tab-count">Loading tabs...</p>
+
+        <div class="controls">
+            <label>
+                <input id="select-all" type="checkbox" />
+                Select all inactive tabs
+            </label>
+
+            <button id="suspend-button" type="button" disabled>
+                Suspend selected
+            </button>
+        </div>
+
+        <ul id="tab-list"></ul>
+        <script type="module" src="./popup.ts"></script>
+    </main>
+</body>
+
+</html>
